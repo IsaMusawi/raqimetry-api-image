@@ -1,0 +1,38 @@
+services:
+  raqimetry-versitygw:
+    image: versity/versitygw:latest
+    container_name: raqimetry-versitygw
+    restart: unless-stopped
+    env_file:
+      - ../../env/api-image.env
+    command: ["posix", "/data"]
+    volumes:
+      - versitygw_data:/data
+    ports:
+      - "127.0.0.1:7070:7070"
+    networks:
+      - raqimetry-net
+
+  raqimetry-image:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: raqimetry-image
+    restart: unless-stopped
+    env_file:
+      - ../../env/api-image.env
+    depends_on:
+      - raqimetry-versitygw
+    ports:
+      - "127.0.0.1:8082:8082"
+      - "127.0.0.1:50052:50052"
+    networks:
+      - raqimetry-net
+
+volumes:
+  versitygw_data:
+    name: raqimetry-versitygw-data
+
+networks:
+  raqimetry-net:
+    external: true
