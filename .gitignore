@@ -1,0 +1,30 @@
+# Binaries & build artifacts
+bin/
+api-image
+migrate
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test & coverage
+*.test
+*.out
+coverage.txt
+
+# Environment & secrets (dikelola di repo env terpisah)
+.env
+*.env
+!*.env.example
+
+# Local storage / data
+data/
+versitygw_data/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+.gitkeep
+Thumbs.db
